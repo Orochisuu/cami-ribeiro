@@ -1,0 +1,36 @@
+:root {
+  --rosa: #e7c1b4;
+  --dorado: #d5b47c;
+  --negro: #000000;
+  --blanco: #f8f6f3;
+  --trans: all 0.3s ease-in-out;
+}
+
+.footer {
+  background: linear-gradient(90deg, var(--rosa), var(--dorado));
+  color: rgb(0, 0, 0);
+  text-align: center;
+  padding: 1.8rem 1rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  animation: fadeIn 1s ease;
+}
+
+.footer p {
+  margin: 0.3rem 0;
+  transition: var(--trans);
+}
+
+.footer p:hover {
+  color: var(--blanco);
+  transform: scale(1.03);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

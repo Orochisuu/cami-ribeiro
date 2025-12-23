@@ -1,0 +1,6 @@
+/* Reset de márgenes y paddings global */
+html, body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Opcional, útil para layout */
+}

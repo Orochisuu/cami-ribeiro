@@ -1,0 +1,177 @@
+/* ---- Contenedor general ---- */
+.nosotros-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+
+  background: linear-gradient(
+    -45deg,
+    #f4a7b9,
+    #f8c0d6,
+    #f3a1b2,
+    #fde6eb
+  );
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite, fadeIn 1.2s ease;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ---- Ondas suaves ---- */
+.nosotros-container::before,
+.nosotros-container::after {
+  content: "";
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  top: -10%;
+  left: -10%;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.18),
+    transparent 70%
+  );
+  animation: floatBg 20s infinite linear;
+  z-index: 0;
+}
+
+.nosotros-container::after {
+  animation-duration: 30s;
+  opacity: 0.5;
+}
+
+/* ---- Contenido ---- */
+.contenido {
+  position: relative;
+  z-index: 3;
+  max-width: 700px;
+  background: rgba(253, 230, 235, 0.85);
+  backdrop-filter: blur(14px);
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  text-align: center;
+  animation: slideUp 1.2s ease;
+}
+
+/* ---- Purpurina ---- */
+.sparkle {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.sparkle span {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+/* ---- Purpurina normal ---- */
+.sparkle .dot {
+  animation: sparkleAnim infinite ease-in-out;
+}
+
+/* ---- Flash brillante ---- */
+.sparkle .flash {
+  background: radial-gradient(
+    circle,
+    rgba(255,255,255,1) 0%,
+    rgba(255,255,255,0.8) 30%,
+    rgba(255,255,255,0.2) 60%,
+    transparent 70%
+  );
+  filter: blur(1px);
+  animation: flashAnim infinite ease-in-out;
+}
+
+/* ---- Título ---- */
+.titulo {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #833f4f;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+  animation: glow 2s infinite alternate;
+}
+
+/* ---- Descripción ---- */
+.descripcion {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: #833f4f;
+  opacity: 0.9;
+  margin-bottom: 35px;
+}
+
+/* ---- Botón ---- */
+.btn-reserva {
+  background: #c95c75;
+  color: #fff;
+  padding: 15px 35px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.4s ease;
+  box-shadow: 0 6px 18px rgba(140, 111, 106, 0.45);
+}
+
+.btn-reserva:hover {
+  background: #e8708c;
+  transform: scale(1.08);
+  box-shadow: 0 10px 30px #e8708c;
+}
+
+/* ---- Animaciones ---- */
+@keyframes sparkleAnim {
+  0%, 100% { opacity: 0; transform: scale(0.4); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes flashAnim {
+  0% { opacity: 0; transform: scale(0.2); }
+  5% { opacity: 1; transform: scale(1.8); }
+  15% { opacity: 0; transform: scale(2.5); }
+  100% { opacity: 0; }
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes floatBg {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(40px, -30px) rotate(180deg); }
+  100% { transform: translate(0, 0) rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+  to { text-shadow: 0 0 20px rgba(255,255,255,0.8); }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .titulo { font-size: 2.2rem; }
+  .descripcion { font-size: 1.05rem; }
+  .contenido { padding: 25px; }
+}
+

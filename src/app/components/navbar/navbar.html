@@ -1,0 +1,30 @@
+<nav class="navbar">
+  <!-- LOGO -->
+  <img src="assets/logo2.png" alt="Logo Cami Ribeiro" class="logo">
+
+  <!-- BOTÓN HAMBURGUESA -->
+  <button class="menu-toggle" (click)="toggleMenu()">☰</button>
+
+  <!-- OVERLAY -->
+  <div
+    class="menu-overlay"
+    [class.open]="menuOpen"
+    (click)="closeMenu()">
+  </div>
+
+  <!-- DRAWER LATERAL -->
+  <ul class="nav-links drawer" [class.open]="menuOpen">
+    <li>
+      <button routerLink="/" (click)="closeMenu()">Inicio</button>
+    </li>
+    <li>
+      <button routerLink="/servicios" (click)="closeMenu()">Servicios</button>
+    </li>
+    <li>
+      <button routerLink="/nosotros" (click)="closeMenu()">Sobre Nosotros</button>
+    </li>
+    <li>
+      <button routerLink="/contacto" (click)="closeMenu()">Contacto</button>
+    </li>
+  </ul>
+</nav>

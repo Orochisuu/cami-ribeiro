@@ -1,0 +1,161 @@
+:root {
+  --rosa: #e8708c;          /* color principal */
+  --rosa-claro: #f4a7b9;    /* tono suave */
+  --rosa-pastel: #fde6eb;   /* tono muy claro para fondos */
+  --rosa-oscuro: #c95c75;   /* para hover y sombras */
+  --negro: #000000;
+  --blanco: #f8f6f3;
+  --trans: all 0.3s ease-in-out;
+}
+
+/* ====== SECCIÓN DE SERVICIOS ====== */
+.services {
+  padding: 5rem 2rem;
+  background-color: #fffaf8; /* NO CAMBIA */
+  text-align: center;
+  position: relative;
+  z-index: 0;
+  animation: fadeIn 1s ease forwards;
+}
+
+.services h2 {
+  font-size: 2rem;
+  margin-bottom: 2.5rem;
+  color: var(--negro);
+  letter-spacing: 0.5px;
+  position: relative;
+  animation: fadeIn 1s ease forwards;
+}
+
+.services h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--rosa), var(--rosa-claro));
+  margin: 1rem auto 0;
+  border-radius: 3px;
+}
+
+/* ====== CARRUSEL ====== */
+.carousel-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.carousel {
+  display: flex;
+  gap: 1.5rem;
+  overflow: hidden;
+  width: calc(300px * 3 + 1.5rem * 2);
+  scroll-behavior: smooth;
+  transition: var(--trans);
+}
+
+/* ====== TARJETAS ====== */
+.service-card {
+  background: #f4a7b9;
+  color: var(--blanco);
+  border-radius: 20px;
+  overflow: hidden;
+  isolation: isolate;
+  transition: var(--trans);
+  text-align: center;
+  flex: 0 0 300px;
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 1s ease forwards;
+
+  /* ⭐ Nuevo shadow sin esquinas puntiagudas */
+  box-shadow: 0 8px 25px -5px rgba(232, 112, 140, 0.5);
+}
+
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(201, 92, 117, 0.5);
+  filter: brightness(1.05);
+}
+
+.service-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  transition: var(--trans);
+}
+
+.service-card:hover img {
+  filter: brightness(1.1);
+}
+
+.service-card h3 {
+  margin: 1rem 0 0.5rem;
+  color: var(--blanco);
+  font-size: 1.2rem;
+}
+
+.service-card p {
+  padding: 0 1rem 1.5rem;
+  color: var(--blanco);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* ====== BOTONES ====== */
+.carousel-btn {
+  top: 50%;
+  transform: translateY(-50%);
+  background: #f4a7b9;
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+  font-size: 2rem;
+  color: var(--blanco);
+  z-index: 10;
+  transition: var(--trans);
+  box-shadow: 0 5px 15px rgba(232, 112, 140, 0.3);
+}
+
+.carousel-btn:hover {
+  background-color: var(--rosa-oscuro);
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 0 20px rgba(232, 112, 140, 0.7);
+}
+
+.carousel-btn.prev {
+  left: -10px;
+}
+
+.carousel-btn.next {
+  right: -10px;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 1000px) {
+  .carousel {
+    width: calc(240px * 3 + 1rem * 2);
+  }
+  .service-card {
+    flex: 0 0 240px;
+  }
+  .service-card img {
+    height: 240px;
+  }
+}
+
+/* ====== ANIMACIÓN ====== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
